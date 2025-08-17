@@ -1396,6 +1396,16 @@
     <!-- Scripts -->
 
     <script>
+      document.getElementById("randomProjectBtn").addEventListener("click", function() {
+        const projectsSection = document.getElementById("projects");
+        const offset = 60; //amt of space from starting point, in pixels
+        const sectionPosition = projectsSection.getBoundingClientRect().top + window.scrollY;
+        const scrollToPosition = sectionPosition - offset;
+        window.scrollTo({
+          top: scrollToPosition,
+          behavior: "smooth"
+        });
+      });
       const scrollBtn = document.getElementById("scrollBtn");
       window.onscroll = () => {
         if (document.documentElement.scrollTop > 100)
